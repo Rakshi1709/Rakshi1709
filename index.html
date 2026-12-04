@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rakshitha | Security graduate: SOC, AI security, VAPT</title>
+<meta name="description" content="Security graduate seeking entry-level SOC, AI security and VAPT roles. Wazuh SIEM lab, API security testing, and ML-based defense for industrial systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1318; --panel:#161c23; --line:#26303b; --text:#d9dee4; --muted:#8a96a3; --accent:#e9b44c;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+main{max-width:46rem;margin:0 auto;padding:4.5rem 1.5rem 5rem}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--mono);font-weight:500;line-height:1.25;margin:0}
+h1{font-size:clamp(2rem,6vw,2.75rem);letter-spacing:-.02em}
+h2{font-size:1.125rem;color:var(--muted);margin-bottom:1.5rem}
+section{margin-top:4.5rem}
+.lead{font-size:1.25rem;max-width:34rem;margin:1rem 0 0;color:var(--text)}
+.bio{max-width:36rem;color:var(--muted);margin:1rem 0 0}
+
+/* the one memorable thing: a log stream that resolves to a status line */
+.log{margin-top:2rem;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1rem 1.125rem;font:400 .875rem/1.9 var(--mono);min-height:9.5rem}
+.log p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.log .k{color:var(--muted);display:inline-block;min-width:6.5ch}
+.log .ok{color:var(--accent)}
+.cursor{display:inline-block;width:.55ch;height:1em;background:var(--accent);vertical-align:-.15em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* investigations */
+.case{border-left:2px solid var(--line);padding:0 0 0 1.25rem;margin-bottom:2.5rem}
+.case:hover,.case:focus-within{border-left-color:var(--accent)}
+.case h3{font-size:1.125rem}
+.case h3 a{text-decoration:none;color:var(--text)}
+.case h3 a:hover{color:var(--accent)}
+.case .what{margin:.375rem 0 .875rem;color:var(--muted)}
+dl{display:grid;grid-template-columns:7rem 1fr;gap:.375rem 1rem;margin:0;font-size:.9688rem}
+dt{font-family:var(--mono);font-size:.8125rem;color:var(--muted);padding-top:.15rem}
+dd{margin:0}
+.gap{color:var(--accent)}
+
+/* lab map */
+.map{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1rem}
+.map svg{width:100%;height:auto;display:block}
+.map .box{fill:var(--bg);stroke:var(--line);stroke-width:1.5;transition:stroke .15s}
+.map .node:hover .box,.map .node:focus .box{stroke:var(--accent)}
+.map .node:focus{outline:none}
+.map .node:focus-visible .box{stroke-width:3}
+.map text{font-family:var(--mono);fill:var(--text)}
+.map .n{font-size:12px;font-weight:500}
+.map .ip{font-size:10.5px;fill:var(--muted)}
+.map .lbl{font-size:10.5px;fill:var(--muted)}
+.map .link{stroke:var(--line);stroke-width:1.5;fill:none}
+.map .flow{stroke:var(--accent);stroke-width:1.75;fill:none;stroke-dasharray:5 6;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.cap{margin:.75rem 0 0;font-size:.9rem;color:var(--muted)}
+
+/* detection board */
+.board{margin:2rem 0 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:11rem 8rem 1fr;gap:.25rem 1rem;padding:.75rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .ev{font-family:var(--mono);font-size:.875rem}
+.chip{font:500 .8125rem var(--mono);padding:.1rem .6rem;border-radius:99px;border:1px solid var(--line);justify-self:start;color:var(--text)}
+.chip.hit{background:var(--accent);border-color:var(--accent);color:#1a1405}
+.chip.gap{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+.row .note{color:var(--muted);font-size:.9688rem}
+@media (max-width:34rem){.row{grid-template-columns:1fr}}
+
+/* coverage */
+table{width:100%;border-collapse:collapse;font-size:.9688rem}
+th,td{text-align:left;padding:.75rem 1rem .75rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .875rem var(--mono);color:var(--text);width:36%}
+td{color:var(--muted)}
+.wrap{overflow-x:auto}
+
+ul.think{padding:0;margin:0;list-style:none;max-width:36rem}
+ul.think li{padding:.75rem 0;border-bottom:1px solid var(--line)}
+ul.think li:last-child{border:0}
+ul.think b{font-weight:600}
+
+.contact{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-family:var(--mono);font-size:.9375rem}
+footer{margin-top:4rem;color:var(--muted);font:400 .8125rem var(--mono)}
+
+@media (max-width:34rem){
+  main{padding-top:3rem}
+  dl{grid-template-columns:1fr;gap:0}
+  dt{padding-top:.5rem}
+  th{width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cursor{animation:none}
+  .map .flow{animation:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Rakshitha</h1>
+  <p class="lead">I build small, honest security labs and write up what the logs actually show.</p>
+  <p class="bio">Computer science graduate in Chennai, looking for an entry-level security role. SOC analyst is the first goal, with AI security and VAPT as the areas I am growing into. I build small labs and tools, and I write up what the evidence actually shows.</p>
+
+  <div class="log" id="log" aria-label="Summary of how I work">
+    <noscript>
+      <p><span class="k">collect</span>Windows Security events into Wazuh</p>
+      <p><span class="k">triage</span>failed logons against a baseline of normal ones</p>
+      <p><span class="k">report</span>write it up and attach the evidence</p>
+      <p class="ok"><span class="k">status</span>open to entry-level security roles</p>
+    </noscript>
+  </div>
+</header>
+
+<section id="investigations" aria-labelledby="h-inv">
+  <h2 id="h-inv">Investigations</h2>
+
+  <article class="case">
+    <h3><a href="https://github.com/Rakshi1709/SOC-Home-Lab-Portfolio">SOC Home Lab</a></h3>
+    <p class="what">An isolated Active Directory network monitored with Wazuh, built to practice the full analyst loop.</p>
+    <dl>
+      <dt>Question</dt><dd>Can I find and explain logon activity and scan traffic from the SIEM alone?</dd>
+      <dt>Built with</dt><dd>Wazuh 4.14.7, Windows Server 2025 (corp.local), Windows 11, Kali, Nmap, Wireshark, VMware</dd>
+      <dt>Outcome</dt><dd>Investigated failed logons (Event 4625) and successful logons (4624) in Wazuh, and documented an Nmap scan from a Wireshark capture.</dd>
+      <dt>Gap found</dt><dd class="gap">No scan-specific Wazuh alert was confirmed. Network-level detection is the Version 2 plan.</dd>
+    </dl>
+  </article>
+
+  <article class="case">
+    <h3><a href="https://github.com/Rakshi1709/APEX-api-security-framework">APEX: API security testing framework</a></h3>
+    <p class="what">Reads an OpenAPI specification and tests the API automatically.</p>
+    <dl>
+      <dt>Question</dt><dd>How much of the OWASP API Top 10 can be checked without manual setup?</dd>
+      <dt>Built with</dt><dd>Python, tested against the deliberately vulnerable VAmPI</dd>
+      <dt>Outcome</dt><dd>Detects BOLA, sensitive path exposure and attack chains. Built during my cybersecurity internship at C-DAC.</dd>
+    </dl>
+  </article>
+
+  <article class="case">
+    <h3><a href="https://github.com/Rakshi1709/adaptive-cyber-defense-industrial-cps">Adaptive cyber defense for industrial systems</a></h3>
+    <p class="what">My final-year project: defense that learns, for industrial cyber-physical systems.</p>
+    <dl>
+      <dt>Question</dt><dd>Can anomaly detection and reinforcement learning work together to respond to attacks?</dd>
+      <dt>Built with</dt><dd>Python, autoencoder anomaly detection, Dueling DDQN</dd>
+      <dt>Outcome</dt><dd>A working framework, with research write-up in progress.</dd>
+    </dl>
+  </article>
+
+  <article class="case">
+    <h3><a href="https://github.com/Rakshi1709/idsai">IDSAI: intrusion detection demo</a></h3>
+    <p class="what">A live intrusion detection model you can try in the browser.</p>
+    <dl>
+      <dt>Built with</dt><dd>Python, deployed on Hugging Face Spaces</dd>
+      <dt>Outcome</dt><dd>Model and interface running as a public demo.</dd>
+    </dl>
+  </article>
+</section>
+
+<section id="lab" aria-labelledby="h-lab">
+  <h2 id="h-lab">Inside the lab</h2>
+  <div class="map">
+    <svg viewBox="0 0 520 250" role="img" aria-labelledby="map-t map-d">
+      <title id="map-t">SOC home lab network map</title>
+      <desc id="map-d">Kali scans the Windows 11 client. The client is joined to the domain controller and sends logs to the Wazuh server over agent 002.</desc>
+      <path class="link" d="M80 72 V170"/>
+      <path class="link" d="M150 185 L190 140"/>
+      <path class="flow" d="M150 214 H440 V149"/>
+      <text class="lbl" x="90" y="125">Nmap scan</text>
+      <text class="lbl" x="168" y="182">domain join</text>
+      <text class="lbl" x="250" y="206">agent 002 sends events</text>
+      <g class="node" tabindex="0"><title>Attacker box used for the Nmap scan</title>
+        <rect class="box" x="10" y="16" width="140" height="56" rx="4"/>
+        <text class="n" x="22" y="40">Kali Linux</text><text class="ip" x="22" y="58">192.168.205.133</text></g>
+      <g class="node" tabindex="0"><title>Domain-joined client with the Wazuh agent</title>
+        <rect class="box" x="10" y="170" width="140" height="56" rx="4"/>
+        <text class="n" x="22" y="194">Windows 11</text><text class="ip" x="22" y="212">192.168.205.136</text></g>
+      <g class="node" tabindex="0"><title>Active Directory domain controller, Windows Server 2025</title>
+        <rect class="box" x="190" y="93" width="140" height="56" rx="4"/>
+        <text class="n" x="202" y="117">corp.local DC</text><text class="ip" x="202" y="135">192.168.205.135</text></g>
+      <g class="node" tabindex="0"><title>Wazuh 4.14.7 all-in-one SIEM on Ubuntu</title>
+        <rect class="box" x="370" y="93" width="140" height="56" rx="4"/>
+        <text class="n" x="382" y="117">Wazuh SIEM</text><text class="ip" x="382" y="135">192.168.205.132</text></g>
+    </svg>
+  </div>
+  <p class="cap">Isolated host-only network, 192.168.205.0/24.</p>
+
+  <div class="board" role="list" aria-label="What the SIEM showed">
+    <div class="row" role="listitem"><span class="ev">Failed logons, 4625</span><span class="chip hit">Detected</span><span class="note">Wazuh rule 60122 flagged them.</span></div>
+    <div class="row" role="listitem"><span class="ev">Successful logons, 4624</span><span class="chip hit">Visible</span><span class="note">Used as the baseline for what normal looks like.</span></div>
+    <div class="row" role="listitem"><span class="ev">Nmap scan</span><span class="chip gap">Wire only</span><span class="note">Clear in Wireshark. No scan-specific Wazuh alert confirmed.</span></div>
+  </div>
+</section>
+
+<section id="coverage" aria-labelledby="h-cov">
+  <h2 id="h-cov">Coverage</h2>
+  <div class="wrap">
+  <table>
+    <tbody>
+      <tr><th scope="row">Log analysis and SIEM</th><td>Wazuh, Windows Security events 4624 and 4625</td></tr>
+      <tr><th scope="row">Network</th><td>Nmap, Wireshark packet analysis</td></tr>
+      <tr><th scope="row">Identity</th><td>Active Directory domain build and monitoring</td></tr>
+      <tr><th scope="row">VAPT</th><td>Kali Linux, Nmap, automated API testing, preparing for eJPT</td></tr>
+      <tr><th scope="row">Application security</th><td>OWASP API Top 10, BOLA, VAmPI</td></tr>
+      <tr><th scope="row">AI security</th><td>Autoencoder anomaly detection, reinforcement learning for defense, ML intrusion detection</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="approach" aria-labelledby="h-how">
+  <h2 id="h-how">How I work</h2>
+  <ul class="think">
+    <li><b>Evidence first.</b> A finding gets a screenshot or log line, or it gets labeled as not verified.</li>
+    <li><b>Triage against a baseline.</b> One failed logon is noise. I compare it with what normal looks like before calling it suspicious.</li>
+    <li><b>Write for the next person.</b> Reports should be readable by someone who was not there.</li>
+  </ul>
+</section>
+
+<section id="contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Contact</h2>
+  <div class="contact">
+    <a href="https://github.com/Rakshi1709">GitHub</a>
+    <a href="https://www.linkedin.com/in/rakshitha-s-1a0034295">LinkedIn</a>
+    <a href="mailto:rakshithas1709@gmail.com">rakshithas1709@gmail.com</a>
+  </div>
+</section>
+
+<footer>Chennai, India</footer>
+</main>
+
+<script>
+(function(){
+  var log=document.getElementById('log');
+  var lines=[
+    ['collect','Windows Security events into Wazuh'],
+    ['triage','failed logons against a baseline of normal ones'],
+    ['report','write it up and attach the evidence'],
+    ['status','open to entry-level security roles','ok']
+  ];
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  log.innerHTML='';
+  function row(l){
+    var p=document.createElement('p');
+    if(l[2])p.className=l[2];
+    var k=document.createElement('span');k.className='k';k.textContent=l[0];
+    var v=document.createElement('span');
+    p.appendChild(k);p.appendChild(v);log.appendChild(p);
+    return v;
+  }
+  if(still){lines.forEach(function(l){row(l).textContent=l[1]});return;}
+  var cur=document.createElement('span');cur.className='cursor';cur.setAttribute('aria-hidden','true');
+  var i=0;
+  function next(){
+    if(i>=lines.length){return;}
+    var l=lines[i++],v=row(l),n=0;
+    v.appendChild(cur);
+    (function type(){
+      if(n<l[1].length){
+        v.insertBefore(document.createTextNode(l[1].charAt(n++)),cur);
+        setTimeout(type,22);
+      }else{setTimeout(next,260);}
+    })();
+  }
+  next();
+})();
+</script>
+</body>
+</html>
